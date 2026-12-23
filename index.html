@@ -4,133 +4,183 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basketball Skill Lab - Belajar Bola Basket dari Dasar</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f6faff;--card:#fff;--pink:#bcd8f5;--soft:#e3f0fc;--grey:#e9e6ec;--text:#57525e;--head:#3f6590;--on:#23405f}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#353b43;--card:#414852;--soft:#3d4c5e;--grey:#535c68;--text:#eeeaf0;--head:#bcd8f5}}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;color:var(--head);line-height:1.2}
-nav{position:sticky;top:0;z-index:5;background:var(--grey);display:flex;gap:6px;overflow-x:auto;padding:10px}
-nav a{white-space:nowrap;color:var(--text);text-decoration:none;font-weight:700;padding:5px 14px;border-radius:99px;background:var(--card);font-size:.9rem}
-header{text-align:center;padding:56px 18px;background:var(--soft);border-radius:0 0 50% 50%/0 0 40px 40px}
-header h1{font-size:clamp(2rem,7vw,3.4rem);font-weight:800}header p{margin:8px 0}
-.ball{width:92px;height:92px;margin-bottom:12px;fill:var(--pink);stroke:#3f6590;stroke-width:3}
-.btn{display:inline-block;background:var(--pink);color:var(--on);border:0;border-radius:99px;padding:11px 26px;font:700 1rem Nunito,sans-serif;cursor:pointer;text-decoration:none;margin-top:14px}
-.id{max-width:520px;margin:24px auto 0;background:var(--card);border-radius:24px;padding:16px;font-size:.92rem}
-main{max-width:860px;margin:auto;padding:0 16px}section{padding-top:64px}
-h2{font-size:1.7rem;margin-bottom:14px}.card,details{background:var(--card);border:2px solid var(--grey);border-radius:22px;padding:18px;margin-bottom:12px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.grid .card{margin:0}
-summary{cursor:pointer;font:600 1.15rem 'Baloo 2',sans-serif;color:var(--head)}
-ul,ol{padding-left:20px}h4{margin-top:12px;color:var(--head)}
-.err{background:var(--soft);border-radius:14px;padding:10px 12px;margin-top:10px}
-input,textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:2px solid var(--grey);border-radius:14px;padding:9px 12px;margin-top:6px}
-input[type=radio],input[type=checkbox]{width:auto;margin:0 8px 0 0;accent-color:#6f9fd0}
-label{display:block;margin:6px 0}fieldset{border:0}legend{font-weight:700}
-.thumb iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-top:8px}
-.thumb a{display:block}.thumb img{width:100%;border-radius:14px;margin-top:8px}
-progress{width:100%;height:14px;accent-color:#8ab4e0}
-footer{text-align:center;background:var(--grey);margin-top:64px;padding:24px 16px;border-radius:32px 32px 0 0}
-:focus-visible{outline:3px solid #5f8cbc;outline-offset:2px}
-@media print{nav,.btn{display:none}}
+:root{--coklat:#8b6652;--latte:#dcc4b0;--muda:#f3e7db;--krem:#fcf8f3;--abu:#e8e5e2;--teks:#6b5f59}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--krem);color:var(--teks);font:16px/1.7 Nunito,sans-serif}
+h1,h2,h3{font-family:Fredoka,sans-serif;color:var(--coklat);line-height:1.25}
+nav{position:sticky;top:0;background:#fff;display:flex;gap:6px;overflow-x:auto;padding:10px;border-bottom:3px solid var(--muda);z-index:2}
+nav a{white-space:nowrap;text-decoration:none;color:var(--coklat);background:var(--muda);padding:4px 14px;border-radius:99px;font-weight:700;font-size:14px}
+.hero{text-align:center;padding:48px 18px;background:var(--muda);border-radius:0 0 48px 48px}
+.hero h1{font-size:clamp(30px,7vw,52px);margin:10px auto;max-width:720px}
+.bola{width:96px;height:96px}
+.btn,button{display:inline-block;background:var(--coklat);color:#fff;border:0;border-radius:99px;padding:10px 24px;font:700 16px Nunito,sans-serif;cursor:pointer;text-decoration:none}
+main{max-width:860px;margin:auto;padding:0 16px}
+section{scroll-margin-top:60px;padding-top:24px}
+.card,details{background:#fff;border:2px solid var(--abu);border-radius:22px;padding:14px 20px;margin:12px 0}
+summary{cursor:pointer;font:600 19px Fredoka,sans-serif;color:var(--coklat)}
+.salah{background:var(--abu);border-radius:14px;padding:10px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.grid .card{margin:0}
+input[type=url],textarea{width:100%;border:2px solid var(--latte);border-radius:14px;padding:9px 12px;font:inherit;color:inherit;margin:6px 0}
+label{display:block;padding:3px 0;cursor:pointer}
+input[type=radio],input[type=checkbox]{accent-color:var(--coklat);margin-right:8px}
+.benar{border-color:#8fae8b;background:#eef5ec}.keliru{border-color:#c79a94;background:#f8ecea}
+.hasil{font-weight:700;color:var(--coklat)}
+footer{text-align:center;background:var(--abu);padding:24px 16px;margin-top:32px;border-radius:36px 36px 0 0}
 </style>
 </head>
 <body>
-<nav><a href="#tujuan">Tujuan</a><a href="#materi">Materi</a><a href="#video">Video</a><a href="#latihan">Latihan</a><a href="#aman">Keselamatan</a><a href="#kuis">Kuis</a><a href="#refleksi">Refleksi</a><a href="#pustaka">Pustaka</a></nav>
-<header>
-<svg class="ball" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path fill="none" d="M4 50H96M50 4V96M18 17Q45 50 18 83M82 17Q55 50 82 83"/></svg>
-<h1>Basketball Skill Lab</h1><p><b>Belajar Bola Basket dari Dasar</b></p><p>Untuk mahasiswa pemula dan siswa SMP–SMA</p>
+<nav>
+<a href="#tujuan">Tujuan</a><a href="#materi">Materi</a><a href="#video">Video</a><a href="#latihan">Latihan</a><a href="#aman">Keselamatan</a><a href="#kuis">Kuis</a><a href="#refleksi">Refleksi</a><a href="#pustaka">Pustaka</a>
+</nav>
+
+<header class="hero">
+<svg class="bola" viewBox="0 0 100 100" aria-label="Bola basket"><g fill="none" stroke="#8b6652" stroke-width="3"><circle cx="50" cy="50" r="46" fill="#dcc4b0"/><path d="M50 4v92M4 50h92M17 18c22 18 22 46 0 64M83 18c-22 18-22 46 0 64"/></g></svg>
+<h1>Basketball Skill Lab - Belajar Bola Basket dari Dasar</h1>
+<p>Media pembelajaran untuk mahasiswa pemula dan siswa SMP-SMA</p>
 <a class="btn" href="#tujuan">Mulai Belajar</a>
-<div class="id"><b>RAKA RAMDAN PRAMUDYA</b><br>NIM 24521052, Kelas 3D PJKR<br>Mata Kuliah: Pembelajaran Bola Basket<br>Dosen Pengampu: DR. Yopi Meirijal, M.Pd<br>Program Studi PJKR, Tahun Akademik 2026/2027</div>
 </header>
+
 <main>
-<section id="tujuan"><h2>Tujuan Pembelajaran</h2><p>Setelah mengikuti pembelajaran, peserta didik mampu:</p>
+<section id="tujuan">
+<h2>Tujuan Pembelajaran</h2>
+<p>Setelah mempelajari materi ini, peserta didik mampu:</p>
+<div class="card"><ol>
+<li>Melakukan <b>dribbling</b> zig-zag melewati 5 cone tanpa kehilangan bola, minimal 3 dari 4 percobaan.</li>
+<li>Melakukan <b>chest, bounce, dan overhead passing</b> tepat ke sasaran dari jarak 3–4 meter, minimal 8 dari 10 operan.</li>
+<li>Melakukan <b>shooting</b> dengan teknik BEEF dan memasukkan minimal 4 dari 10 tembakan jarak dekat.</li>
+<li>Melakukan <b>lay-up</b> kanan dan kiri dengan urutan langkah benar, minimal 3 dari 5 percobaan tiap sisi.</li>
+</ol></div>
+</section>
+
+<section id="materi">
+<h2>Materi Teknik Dasar</h2>
+<p>Ketuk judul materi untuk membukanya.</p>
+<div id="daftarMateri"></div>
+</section>
+
+<section id="video">
+<h2>Video Demonstrasi</h2>
+<p>Tekan tombol untuk menonton. Tautan dapat diganti pada kolom yang tersedia.</p>
+<div class="grid" id="daftarVideo"></div>
+</section>
+
+<section id="latihan">
+<h2>Latihan</h2>
 <div class="grid">
-<div class="card"><h3>Dribbling</h3>Menggiring bola secara zig-zag sejauh 15 meter tanpa kehilangan kendali, minimal 2 dari 3 percobaan.</div>
-<div class="card"><h3>Passing</h3>Melakukan 8 dari 10 operan tepat ke dada atau tangan rekan pada jarak 3–4 meter.</div>
-<div class="card"><h3>Shooting</h3>Menerapkan teknik BEEF dan memasukkan minimal 4 dari 10 tembakan dari jarak dekat.</div>
-<div class="card"><h3>Lay-up</h3>Melakukan lay-up kanan dan kiri dengan urutan langkah benar, minimal 3 dari 5 percobaan tiap sisi.</div>
-</div></section>
-<section id="materi"><h2>Materi Teknik Dasar</h2><p>Ketuk judul materi untuk membukanya.</p><div id="mat"></div></section>
-<section id="video"><h2>Video Demonstrasi</h2><p>Putar video di halaman ini atau buka di YouTube.</p><div class="grid" id="vid"></div></section>
-<section id="latihan"><h2>Aktivitas Latihan</h2>
-<div class="grid">
-<div class="card"><h3>1. Dribbling 5 menit</h3>Giring di tempat dengan tangan kanan, tangan kiri, lalu bergantian sambil berjalan. Pandangan ke depan.<br><button class="btn" id="tm">Mulai 05:00</button></div>
-<div class="card"><h3>2. Passing berpasangan</h3>Berdiri berjarak 3–4 meter. Lakukan 10 chest pass, 10 bounce pass, dan 10 overhead pass.</div>
-<div class="card"><h3>3. Shooting BEEF</h3>Tembak dari 3 titik dekat ring, masing-masing 5 kali. Rekan mengamati unsur BEEF.</div>
-<div class="card"><h3>4. Lay-up pelan</h3>Mulai tanpa bola, lalu dengan bola berjalan. Lakukan 5 kali dari kanan dan 5 kali dari kiri.</div>
-</div></section>
-<section id="aman"><h2>Pemanasan dan Keselamatan</h2>
-<div class="grid"><div class="card"><h3>Pemanasan 10–15 menit</h3><ol><li>Jogging keliling lapangan 3–5 menit</li><li>Peregangan dinamis: leher, bahu, pinggang, lutut, pergelangan</li><li>High knees, butt kicks, side shuffle</li><li>Penguasaan bola ringan</li></ol></div>
-<div class="card"><h3>Keselamatan</h3><ul><li>Gunakan sepatu olahraga dan pakaian nyaman</li><li>Periksa lantai agar tidak licin dan bebas benda</li><li>Lepas perhiasan dan potong kuku</li><li>Minum cukup dan hentikan latihan jika nyeri atau pusing</li><li>Akhiri dengan pendinginan 5–10 menit</li></ul></div></div></section>
-<section id="kuis"><h2>Kuis Evaluasi</h2><form id="quiz" class="card"><div id="qs"></div><button class="btn">Cek Skor</button> <button class="btn" type="reset">Ulangi</button><p id="score" role="status"></p></form></section>
-<section id="refleksi"><h2>Checklist Keterampilan</h2><div class="card" id="cek"></div>
-<h2>Form Refleksi</h2><form class="card" id="ref"><label>Nama<input required></label><label>Keterampilan yang sudah saya kuasai<textarea rows="2"></textarea></label><label>Kesulitan yang saya alami<textarea rows="2"></textarea></label><label>Rencana perbaikan<textarea rows="2"></textarea></label><button class="btn">Cetak / Simpan PDF</button></form></section>
-<section id="pustaka"><h2>Daftar Pustaka</h2><div class="card">
+<div class="card"><h3>1. Dribbling 5 menit</h3><p>Dribbling di tempat 1 menit tiap tangan, lalu 3 menit zig-zag melewati cone. Pandangan ke depan.</p></div>
+<div class="card"><h3>2. Passing berpasangan</h3><p>Berdiri berjarak 3–4 meter. Lakukan 10 chest pass, 10 bounce pass, dan 10 overhead pass.</p></div>
+<div class="card"><h3>3. Shooting BEEF</h3><p>Lakukan 3 set, masing-masing 10 tembakan dari jarak dekat. Catat jumlah bola masuk.</p></div>
+<div class="card"><h3>4. Lay-up pelan</h3><p>Latih langkah tanpa bola 5 kali, lalu dengan bola secara pelan, 5 kali tiap sisi.</p></div>
+</div>
+</section>
+
+<section id="aman">
+<h2>Pemanasan &amp; Keselamatan</h2>
+<div class="card"><h3>Pemanasan (10–15 menit)</h3><ul>
+<li>Jogging ringan mengelilingi lapangan 3–5 menit.</li>
+<li>Peregangan dinamis: leher, bahu, pinggang, paha, dan pergelangan kaki.</li>
+<li>Gerak khusus: high knees, butt kicks, side shuffle, dan ball handling.</li>
+</ul></div>
+<div class="card"><h3>Keselamatan</h3><ul>
+<li>Gunakan sepatu olahraga dan pakaian yang nyaman.</li>
+<li>Pastikan lapangan kering dan bebas benda berbahaya.</li>
+<li>Lepaskan perhiasan dan potong pendek kuku.</li>
+<li>Minum secukupnya. Segera berhenti dan lapor jika merasa sakit atau pusing.</li>
+<li>Akhiri latihan dengan pendinginan 5–10 menit.</li>
+</ul></div>
+</section>
+
+<section id="kuis">
+<h2>Kuis Evaluasi</h2>
+<p>Pilih satu jawaban pada setiap soal.</p>
+<form id="formKuis"></form>
+<button onclick="cekSkor()">Cek Skor</button> <button onclick="ulang()">Ulangi</button>
+<p class="hasil" id="skor" aria-live="polite"></p>
+</section>
+
+<section id="refleksi">
+<h2>Checklist Keterampilan</h2>
+<div class="card" id="cek"></div>
+<p class="hasil" id="progres"></p>
+<h2>Form Refleksi</h2>
+<div class="card">
+<input type="url" style="display:none">
+<label>Nama<textarea id="r0" rows="1"></textarea></label>
+<label>Keterampilan yang sudah saya kuasai<textarea id="r1" rows="2"></textarea></label>
+<label>Kesulitan yang saya alami<textarea id="r2" rows="2"></textarea></label>
+<label>Rencana perbaikan<textarea id="r3" rows="2"></textarea></label>
+<button onclick="ringkas()">Tampilkan Ringkasan</button>
+<p id="ringkasan" style="white-space:pre-line"></p>
+</div>
+</section>
+
+<section id="pustaka">
+<h2>Daftar Pustaka</h2>
+<div class="card">
 <p>Ahmadi, N. (2007). <i>Permainan bolabasket</i>. Surakarta: Era Intermedia.</p>
 <p>FIBA. (2024). <i>Official basketball rules 2024</i>. FIBA.</p>
 <p>Krause, J. V., Meyer, D., &amp; Meyer, J. (2008). <i>Basketball skills &amp; drills</i> (3rd ed.). Champaign, IL: Human Kinetics.</p>
+<p>Oliver, J. (2007). <i>Dasar-dasar bola basket</i>. Bandung: Pakar Raya.</p>
 <p>Wissel, H. (2012). <i>Basketball: Steps to success</i> (3rd ed.). Champaign, IL: Human Kinetics.</p>
-</div></section>
-</main><footer>© 2026 Basketball Skill Lab, Raka Ramdan Pramudya (24521052)</footer>
+</div>
+</section>
+</main>
+
+<footer>
+<h3>Tugas Akhir Pembelajaran Bola Basket</h3>
+Dibuat oleh: <b>RAKA RAMDAN PRAMUDYA</b><br>NIM: 24521052 | Kelas: 3D PJKR<br>
+Dosen Pengampu: DR. Yopi Meirijal, M.Pd<br>Mata Kuliah: Pembelajaran Bola Basket<br>
+Program Studi PJKR - Tahun Akademik 2026/2027
+</footer>
+
 <script>
-const VIDEO={"Passing":"https://www.youtube.com/watch?v=jEaL8UnO4ZI","Dribbling":"https://www.youtube.com/watch?v=DRe_BayacjE","Shooting BEEF":"https://www.youtube.com/watch?v=LhAYgJnU5Z4","Lay-up kanan dan kiri":"https://www.youtube.com/watch?v=_o8jJ1EiwBk","Pivot":"https://www.youtube.com/watch?v=s9byXxdObKo"};
-const $=s=>document.querySelector(s);
-const M=[
-["Chest pass",["Pegang bola di depan dada, ibu jari di belakang bola","Langkahkan satu kaki ke arah rekan","Dorong bola lurus, akhiri dengan ibu jari menghadap ke bawah"],"Siku terlalu melebar, tidak melangkah, operan terlalu tinggi."],
-["Bounce pass",["Posisi awal seperti chest pass dengan lutut ditekuk","Dorong bola ke lantai sekitar dua pertiga jarak menuju rekan","Arahkan pantulan setinggi pinggang rekan"],"Titik pantul terlalu dekat atau terlalu jauh, dorongan lemah."],
-["Overhead pass",["Pegang bola dengan dua tangan di atas dahi","Melangkah ke arah sasaran","Lecutkan pergelangan tangan ke depan"],"Bola ditarik terlalu ke belakang kepala, badan melengkung."],
-["Dribbling",["Tekuk lutut, punggung condong sedikit","Dorong bola dengan jari-jari, bukan menepuk dengan telapak","Jaga pantulan setinggi pinggang atau lebih rendah","Lindungi bola dengan lengan bebas, pandangan ke depan"],"Melihat bola, membawa bola (carrying), dan double dribble."],
-["Shooting dengan BEEF",["B (Balance): kaki selebar bahu, lutut ditekuk, badan seimbang","E (Eyes): pandangan fokus pada ring","E (Elbow): siku tangan penembak di bawah bola dan mengarah ke ring","F (Follow through): luruskan lengan dan lecutkan pergelangan"],"Siku melebar, tangan bantu ikut mendorong, tidak ada gerak lanjutan."],
-["Lay-up kanan",["Dribel mendekati ring dari sisi kanan","Tangkap bola saat melangkah dengan kaki kanan, lanjutkan kaki kiri","Tolak dengan kaki kiri, angkat lutut kanan","Lepaskan bola dengan tangan kanan ke kotak kecil pada papan"],"Langkah lebih dari ketentuan (traveling), tolakan memakai kaki yang salah."],
-["Lay-up kiri",["Dribel mendekati ring dari sisi kiri","Tangkap bola saat melangkah dengan kaki kiri, lanjutkan kaki kanan","Tolak dengan kaki kanan, angkat lutut kiri","Lepaskan bola dengan tangan kiri ke papan"],"Memakai tangan kanan, lompatan ke depan alih-alih ke atas."],
-["Pivot dan footwork",["Berhenti dengan jump stop atau stride stop","Tentukan kaki poros dan tumpukan berat pada bagian depan telapak","Putar tubuh dengan kaki bebas, ke depan atau ke belakang","Jaga lutut ditekuk dan bola dekat tubuh"],"Kaki poros terangkat atau bergeser sehingga terjadi traveling."]
+const $=id=>document.getElementById(id);
+const materi=[
+["Passing: Chest Pass",["Pegang bola di depan dada, ibu jari di belakang bola.","Langkahkan satu kaki ke depan.","Dorong bola lurus ke dada teman sambil meluruskan lengan."],"Siku terlalu terbuka, hanya memakai satu tangan, atau bola melambung."],
+["Passing: Bounce Pass",["Siapkan bola setinggi dada atau pinggang.","Dorong bola ke lantai sekitar dua pertiga jarak ke penerima.","Arahkan pantulan setinggi pinggang teman."],"Titik pantul terlalu dekat atau tenaga dorong terlalu lemah."],
+["Passing: Overhead Pass",["Pegang bola dengan dua tangan di atas dahi.","Langkahkan kaki ke depan.","Lempar dengan lecutan lengan dan pergelangan tangan."],"Bola ditarik jauh ke belakang kepala sehingga mudah direbut."],
+["Dribbling",["Tekuk lutut dan condongkan badan sedikit.","Pantulkan bola dengan ujung jari, setinggi pinggang atau lebih rendah.","Lindungi bola dengan lengan lain dan lihat ke depan."],"Menepuk bola dengan telapak tangan, menunduk, atau melakukan double dribble."],
+["Shooting dengan Rumus BEEF",["B (Balance): kaki selebar bahu, lutut ditekuk, tubuh seimbang.","E (Eyes): pandangan fokus ke ring.","E (Elbow): siku tangan penembak di bawah bola dan mengarah ke ring.","F (Follow Through): luruskan lengan dan lecutkan pergelangan setelah bola lepas."],"Siku melebar, tangan pendukung ikut mendorong, atau tidak melakukan gerak lanjutan."],
+["Lay-up Kanan dan Kiri",["Sisi kanan: dribel dengan tangan kanan, langkah kanan lalu kiri.","Tolak dengan kaki kiri, angkat lutut kanan, lepaskan bola dengan tangan kanan.","Sisi kiri: langkah kiri lalu kanan, tolak dengan kaki kanan, gunakan tangan kiri.","Pantulkan bola secara lembut ke kotak papan pantul."],"Melangkah lebih dari dua kali (travelling), salah kaki tumpu, atau lemparan terlalu keras."],
+["Pivot dan Footwork",["Berhenti dengan jump stop atau stride stop dalam posisi seimbang.","Tentukan satu kaki poros.","Putar pada ujung kaki poros, gerakkan kaki lainnya ke depan atau belakang.","Gunakan slide step saat bertahan tanpa menyilangkan kaki."],"Kaki poros terangkat atau bergeser, dan badan terlalu tegak."]
 ];
-$('#mat').innerHTML=M.map(m=>`<details><summary>${m[0]}</summary><h4>Langkah-langkah</h4><ol>${m[1].map(x=>`<li>${x}</li>`).join('')}</ol><div class="err"><b>Kesalahan umum:</b> ${m[2]}</div></details>`).join('');
-const yt=u=>(u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
-Object.entries(VIDEO).forEach(([t,u])=>{
- const d=document.createElement('div');d.className='card';
- d.innerHTML=`<h3>${t}</h3><div class="thumb"><iframe src="https://www.youtube.com/embed/${yt(u)}" title="Video ${t}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><a href="${u}" target="_blank" rel="noopener">Buka di YouTube</a></div>`;
- $('#vid').append(d);
-});
-const Q=[
-["Operan yang dilepaskan dari depan dada disebut",["Bounce pass","Chest pass","Overhead pass","Baseball pass"],1],
-["Bounce pass dilakukan dengan cara",["Melempar melambung","Memantulkan bola ke lantai","Menggelindingkan bola","Menyerahkan bola"],1],
-["Overhead pass dimulai dari posisi bola",["Di atas kepala","Di pinggang","Di lutut","Di samping paha"],0],
-["Bagian tangan yang mengontrol bola saat dribbling adalah",["Telapak penuh","Punggung tangan","Jari-jari","Kepalan"],2],
-["Menggiring lagi setelah bola dipegang dengan dua tangan disebut",["Traveling","Foul","Jump ball","Double dribble"],3],
-["Huruf B pada BEEF berarti",["Ball","Balance","Bounce","Back"],1],
-["Huruf F pada BEEF berarti",["Footwork","Fast break","Follow through","Free throw"],2],
-["Pada lay-up kanan, kaki tolakan adalah",["Kaki kiri","Kaki kanan","Kedua kaki","Bebas"],0],
-["Gerakan memutar tubuh dengan satu kaki sebagai poros disebut",["Rebound","Screen","Pivot","Block"],2],
-["Kegiatan yang dilakukan sebelum latihan inti adalah",["Pendinginan","Pertandingan","Istirahat panjang","Pemanasan"],3]
+$("daftarMateri").innerHTML=materi.map(m=>`<details><summary>${m[0]}</summary><h3>Langkah-langkah</h3><ol>${m[1].map(l=>`<li>${l}</li>`).join("")}</ol><p class="salah"><b>Kesalahan umum:</b> ${m[2]}</p></details>`).join("");
+
+const video=[["Passing","jEaL8UnO4ZI"],["Dribbling","DRe_BayacjE"],["Shooting BEEF","LhAYgJnU5Z4"],["Lay-up Kanan dan Kiri","_o8jJ1EiwBk"],["Pivot","s9byXxdObKo"]];
+$("daftarVideo").innerHTML=video.map((v,i)=>`<div class="card"><h3>${v[0]}</h3><input type="url" id="v${i}" aria-label="Link YouTube ${v[0]}" value="https://www.youtube.com/watch?v=${v[1]}"><button onclick="tonton(${i})">Tonton Video</button></div>`).join("");
+function tonton(i){const u=$("v"+i).value.trim();if(/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u))window.open(u,"_blank","noopener");else alert("Masukkan link YouTube yang diawali https://")}
+
+const soal=[
+["Operan yang dilakukan dari depan dada disebut...",["Overhead pass","Chest pass","Bounce pass","Baseball pass"],1],
+["Bagian tangan yang digunakan untuk mengontrol bola saat dribbling adalah...",["Ujung jari","Telapak tangan","Punggung tangan","Kepalan tangan"],0],
+["Huruf B pada rumus BEEF berarti...",["Ball","Bounce","Balance","Basket"],2],
+["Huruf F pada rumus BEEF berarti...",["Footwork","Fast break","Finger","Follow through"],3],
+["Operan yang dipantulkan ke lantai disebut...",["Chest pass","Bounce pass","Overhead pass","Hook pass"],1],
+["Urutan langkah lay-up dari sisi kanan adalah...",["Kanan lalu kiri","Kiri lalu kanan","Kanan lalu kanan","Kiri lalu kiri"],0],
+["Gerakan memutar badan dengan satu kaki tetap sebagai poros disebut...",["Rebound","Screen","Pivot","Jump shot"],2],
+["Membawa bola lebih dari ketentuan langkah tanpa dribel disebut...",["Double dribble","Foul","Held ball","Travelling"],3],
+["Operan yang tepat untuk melewati lawan dari atas adalah...",["Overhead pass","Bounce pass","Chest pass","Operan bawah"],0],
+["Kegiatan yang wajib dilakukan sebelum latihan inti adalah...",["Pendinginan","Pemanasan","Pertandingan","Istirahat panjang"],1]
 ];
-$('#qs').innerHTML=Q.map((q,n)=>`<fieldset><legend>${n+1}. ${q[0]}</legend>${q[1].map((a,k)=>`<label><input type="radio" name="q${n}" value="${k}" required>${a}</label>`).join('')}<small id="f${n}"></small></fieldset><br>`).join('');
-$('#quiz').onsubmit=e=>{
- e.preventDefault();
- const f=new FormData(e.target);let b=0;
- Q.forEach((q,n)=>{
-  const ok=+f.get('q'+n)===q[2];b+=ok;
-  $('#f'+n).textContent=ok?'✅ Benar':'❌ Jawaban tepat: '+q[1][q[2]];
- });
- $('#score').innerHTML=`<b>Skor: ${b*10}/100</b>. ${b>=8?'Sangat baik!':b>=6?'Cukup baik, terus berlatih.':'Pelajari kembali materinya.'}`;
-};
-$('#quiz').onreset=()=>{$('#score').textContent='';Q.forEach((q,n)=>$('#f'+n).textContent='')};
-const C=["Chest pass","Bounce pass","Overhead pass","Dribbling tangan kanan dan kiri","Shooting BEEF","Lay-up kanan","Lay-up kiri","Pivot dan footwork"];
-$('#cek').innerHTML=C.map(c=>`<label><input type="checkbox">Saya mampu melakukan ${c}</label>`).join('')+`<progress max="${C.length}" value="0" aria-label="Kemajuan"></progress><p id="pg">0 dari ${C.length} keterampilan</p>`;
-$('#cek').onchange=()=>{const n=document.querySelectorAll('#cek :checked').length;$('#cek progress').value=n;$('#pg').textContent=`${n} dari ${C.length} keterampilan`};
-$('#ref').onsubmit=e=>{e.preventDefault();window.print()};
-let timer;
-$('#tm').onclick=e=>{
- const b=e.target;
- if(timer){clearInterval(timer);timer=0;b.textContent='Mulai 05:00';return}
- const end=Date.now()+300000;
- timer=setInterval(()=>{
-  const s=Math.max(0,Math.round((end-Date.now())/1000));
-  b.textContent=s?`Berhenti (0${s/60|0}:${String(s%60).padStart(2,'0')})`:'Selesai! 🎉';
-  if(!s){clearInterval(timer);timer=0}
- },250);
-};
+$("formKuis").innerHTML=soal.map((s,i)=>`<div class="card" id="s${i}"><b>${i+1}. ${s[0]}</b>${s[1].map((p,j)=>`<label><input type="radio" name="q${i}" value="${j}">${p}</label>`).join("")}</div>`).join("");
+function cekSkor(){
+ let benar=0,kosong=0;
+ soal.forEach((s,i)=>{const p=document.querySelector(`input[name=q${i}]:checked`);if(!p)kosong++});
+ if(kosong){$("skor").textContent=`Masih ada ${kosong} soal yang belum dijawab.`;return}
+ soal.forEach((s,i)=>{const ok=+document.querySelector(`input[name=q${i}]:checked`).value===s[2];if(ok)benar++;$("s"+i).className="card "+(ok?"benar":"keliru")});
+ $("skor").textContent=`Skor Anda: ${benar*10} dari 100 (${benar} benar). ${benar>=8?"Sangat baik!":benar>=6?"Cukup baik, terus berlatih.":"Pelajari kembali materinya."}`;
+}
+function ulang(){$("formKuis").reset();soal.forEach((s,i)=>$("s"+i).className="card");$("skor").textContent=""}
+
+const skill=["Chest pass","Bounce pass","Overhead pass","Dribbling tanpa melihat bola","Shooting BEEF","Lay-up kanan","Lay-up kiri","Pivot dan footwork"];
+$("cek").innerHTML=skill.map(s=>`<label><input type="checkbox" onchange="hitung()">${s}</label>`).join("");
+function hitung(){$("progres").textContent=`Dikuasai: ${document.querySelectorAll("#cek input:checked").length} dari ${skill.length} keterampilan`}
+hitung();
+function ringkas(){$("ringkasan").textContent=["Nama","Sudah dikuasai","Kesulitan","Rencana perbaikan"].map((t,i)=>`${t}: ${$("r"+i).value||"-"}`).join("\n")+"\n"+$("progres").textContent}
 </script>
 </body>
 </html>
